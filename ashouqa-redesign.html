@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عشوقه | Ashouqa — عبايات فاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ─── RESET & VARS ─────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary:       #7D2B3A;
+      --primary-dark:  #5C1F2C;
+      --primary-light: #A0394A;
+      --gold:          #C9A07B;
+      --gold-light:    #E8D5C0;
+      --blush:         #F5E6DC;
+      --bg:            #FAFAF8;
+      --bg-alt:        #F2EDE8;
+      --dark:          #1A1A1A;
+      --text:          #2C2C2C;
+      --muted:         #7A7A7A;
+      --border:        #E8E0D8;
+      --white:         #FFFFFF;
+      --radius-card:   14px;
+      --shadow-card:   0 4px 20px rgba(0,0,0,0.07);
+      --shadow-hover:  0 16px 40px rgba(0,0,0,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; }
+    button { font-family: 'Tajawal', sans-serif; }
+    ul { list-style: none; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+    /* ─── ANNOUNCEMENT BAR ─────────────────────────────────── */
+    .announce-bar {
+      background: var(--primary);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 400;
+      padding: 9px 0;
+      overflow: hidden;
+    }
+
+    .announce-track {
+      display: flex;
+      gap: 80px;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+
+    .announce-track span {
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .announce-track span::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 10px;
+    }
+
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── TOP BAR ──────────────────────────────────────────── */
+    .top-bar {
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .top-bar a {
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .top-bar a:hover { color: var(--primary); }
+
+    .top-links, .top-contact {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .top-contact a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all .2s;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ─── NAVBAR ───────────────────────────────────────────── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(250,250,248,.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow .3s;
+    }
+
+    .navbar.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.07); }
+
+    .nav-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 40px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Logo */
+    .logo { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+    .logo-ar { font-size: 24px; font-weight: 800; color: var(--primary); letter-spacing: -.5px; }
+    .logo-en { font-size: 9.5px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; font-weight: 400; }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-links li a {
+      display: block;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      border-radius: 6px;
+      position: relative;
+      transition: color .2s;
+      white-space: nowrap;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      right: 12px;
+      left: 12px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transition: transform .25s;
+    }
+
+    .nav-links li a:hover { color: var(--primary); }
+    .nav-links li a:hover::after { transform: scaleX(1); }
+    .nav-links li.sale a { color: var(--primary); font-weight: 700; }
+
+    /* Search */
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 6px 14px;
+      gap: 8px;
+      transition: all .2s;
+    }
+    .search-wrap:focus-within {
+      border-color: var(--primary);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(125,43,58,.08);
+    }
+    .search-wrap input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 12.5px;
+      color: var(--text);
+      width: 148px;
+      direction: rtl;
+    }
+    .search-wrap input::placeholder { color: var(--muted); }
+    .search-wrap button { background: none; border: none; cursor: pointer; color: var(--muted); transition: color .2s; }
+    .search-wrap button:hover { color: var(--primary); }
+
+    /* Icon buttons */
+    .nav-actions { display: flex; align-items: center; gap: 4px; }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 16px;
+      position: relative;
+      transition: all .2s;
+    }
+    .icon-btn:hover { background: var(--blush); color: var(--primary); }
+
+    .badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 15px;
+      height: 15px;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 8.5px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: calc(100vh - 110px);
+      min-height: 520px;
+      max-height: 780px;
+      overflow: hidden;
+    }
+
+    .hero-slides {
+      display: flex;
+      height: 100%;
+      transition: transform .65s cubic-bezier(.4,0,.2,1);
+    }
+
+    .hero-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    /* Slide backgrounds (replace with real images via background-image) */
+    .slide-1 { background: linear-gradient(135deg, #F0E8E0 0%, #E0CCB8 40%, #D0B498 100%); }
+    .slide-2 { background: linear-gradient(135deg, #28203A 0%, #1A1428 100%); }
+    .slide-3 { background: linear-gradient(135deg, #1A1A1A 0%, #2E2E2E 100%); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 30%, rgba(250,248,245,.88) 60%);
+    }
+    .slide-2 .hero-overlay,
+    .slide-3 .hero-overlay {
+      background: linear-gradient(90deg, transparent 30%, rgba(10,8,18,.75) 60%);
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 0 7% 0 0;
+      text-align: right;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--gold);
+      color: var(--white);
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: .6px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(34px, 4.5vw, 60px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--primary-dark);
+      max-width: 500px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title .accent { color: var(--primary); display: block; }
+
+    .slide-2 .hero-title,
+    .slide-3 .hero-title { color: var(--white); }
+    .slide-2 .hero-title .accent,
+    .slide-3 .hero-title .accent { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 360px;
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .slide-2 .hero-sub,
+    .slide-3 .hero-sub { color: rgba(255,255,255,.65); }
+
+    .hero-btns { display: flex; gap: 12px; align-items: center; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: var(--white);
+      padding: 13px 30px;
+      border-radius: 50px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      transition: all .3s;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(125,43,58,.3);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--primary);
+      padding: 13px 30px;
+      border-radius: 50px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      transition: all .3s;
+    }
+    .btn-ghost:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .slide-2 .btn-ghost,
+    .slide-3 .btn-ghost {
+      color: var(--white);
+      border-color: rgba(255,255,255,.6);
+    }
+    .slide-2 .btn-ghost:hover,
+    .slide-3 .btn-ghost:hover {
+      background: rgba(255,255,255,.15);
+      border-color: var(--white);
+    }
+
+    /* Hero controls */
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      background: rgba(255,255,255,.9);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--primary);
+      font-size: 15px;
+      transition: all .2s;
+      box-shadow: 0 2px 10px rgba(0,0,0,.1);
+    }
+    .hero-arrow:hover { background: var(--primary); color: var(--white); }
+    .hero-arrow.prev { right: 18px; }
+    .hero-arrow.next { left: 18px; }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(125,43,58,.3);
+      border: none;
+      cursor: pointer;
+      transition: all .3s;
+    }
+    .hero-dot.on { width: 22px; border-radius: 4px; background: var(--primary); }
+
+    /* ─── FEATURES STRIP ───────────────────────────────────── */
+    .feat-strip {
+      background: var(--primary);
+      padding: 16px 40px;
+    }
+
+    .feat-strip-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+    }
+
+    .feat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 24px;
+      border-left: 1px solid rgba(255,255,255,.18);
+      color: var(--white);
+    }
+    .feat-item:last-child { border-left: none; }
+
+    .feat-icon {
+      width: 38px;
+      height: 38px;
+      background: rgba(255,255,255,.14);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .feat-text strong { display: block; font-size: 13px; font-weight: 600; }
+    .feat-text small { font-size: 11px; opacity: .72; }
+
+    /* ─── SHARED SECTION LAYOUT ────────────────────────────── */
+    .section { padding: 68px 40px; }
+    .sec-inner { max-width: 1380px; margin: 0 auto; }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 36px;
+    }
+
+    .sec-title-group { text-align: right; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .sec-title {
+      font-size: clamp(20px, 2.5vw, 30px);
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+    .sec-title span { color: var(--primary); }
+
+    .sec-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .link-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 20px;
+      border: 1.5px solid var(--primary);
+      border-radius: 24px;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .link-all:hover { background: var(--primary); color: var(--white); }
+
+    /* ─── CATEGORIES ───────────────────────────────────────── */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .cat-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+    }
+
+    .cat-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform .5s cubic-bezier(.4,0,.2,1);
+    }
+    .cat-card:hover .cat-bg { transform: scale(1.07); }
+
+    /* placeholder colours — swap for real images */
+    .cb-1 { background: linear-gradient(135deg,#C8C0D4,#A8A0C4); }
+    .cb-2 { background: linear-gradient(135deg,#E0C8C0,#C8A8A0); }
+    .cb-3 { background: linear-gradient(135deg,#181818,#383838); }
+    .cb-4 { background: linear-gradient(135deg,#C8D4C0,#A8C4A0); }
+    .cb-5 { background: linear-gradient(135deg,#D4C0C8,#C4A0B0); }
+    .cb-6 { background: linear-gradient(135deg,#C0C8D4,#A0B0C8); }
+
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.08) 55%,transparent 100%);
+      transition: background .3s;
+    }
+    .cat-card:hover .cat-overlay {
+      background: linear-gradient(0deg,rgba(125,43,58,.72) 0%,rgba(125,43,58,.25) 55%,transparent 100%);
+    }
+
+    .cat-info {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      padding: 18px 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .cat-name { font-size: 17px; font-weight: 700; color: var(--white); }
+    .cat-count { font-size: 11.5px; color: rgba(255,255,255,.7); margin-top: 2px; }
+
+    .cat-go {
+      width: 34px;
+      height: 34px;
+      background: rgba(255,255,255,.18);
+      backdrop-filter: blur(6px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all .25s;
+    }
+    .cat-card:hover .cat-go { opacity: 1; transform: translateY(0); background: var(--white); color: var(--primary); }
+
+    /* ─── PRODUCT CARDS ────────────────────────────────────── */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+
+    .prod-card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-card);
+      transition: all .3s;
+    }
+    .prod-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border);
+    }
+
+    .prod-img-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+    }
+
+    /* placeholder fills — swap for <img> tags */
+    .pi-1 { background: linear-gradient(160deg,#E8D4C0,#D4B8A0); }
+    .pi-2 { background: linear-gradient(160deg,#C0C8E0,#A0B0D0); }
+    .pi-3 { background: linear-gradient(160deg,#282828,#484848); }
+    .pi-4 { background: linear-gradient(160deg,#E0C0C8,#CCA0A8); }
+    .pi-5 { background: linear-gradient(160deg,#C0D4C0,#A0C0A0); }
+    .pi-6 { background: linear-gradient(160deg,#D4C0D0,#C0A0C0); }
+    .pi-7 { background: linear-gradient(160deg,#D8D4B8,#C4C098); }
+    .pi-8 { background: linear-gradient(160deg,#B8D4D8,#98C0C8); }
+
+    .prod-img-fill {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      opacity: .14;
+      transition: transform .5s;
+    }
+    .prod-card:hover .prod-img-fill { transform: scale(1.05); }
+
+    .prod-badges {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tag-new  { background: var(--primary); color: #fff; font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 18px; }
+    .tag-sale { background: #D94040; color: #fff; font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 18px; }
+    .tag-out  { background: rgba(0,0,0,.55); color: #fff; font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 18px; }
+
+    .prod-side-btns {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: all .3s;
+    }
+    .prod-card:hover .prod-side-btns { opacity: 1; transform: translateX(0); }
+
+    .side-btn {
+      width: 32px;
+      height: 32px;
+      background: var(--white);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 13px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      transition: all .2s;
+    }
+    .side-btn:hover { background: var(--primary); color: var(--white); }
+
+    .quick-add {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transform: translateY(100%);
+      transition: transform .3s cubic-bezier(.4,0,.2,1);
+    }
+    .prod-card:hover .quick-add { transform: translateY(0); }
+
+    .prod-body { padding: 13px 15px 15px; }
+
+    .prod-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 7px;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .prod-stars { display: flex; align-items: center; gap: 5px; margin-bottom: 9px; }
+    .stars i { font-size: 10.5px; color: #F0C040; }
+    .rev-count { font-size: 10.5px; color: var(--muted); }
+
+    .prod-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price-now { font-size: 15.5px; font-weight: 700; color: var(--primary); }
+    .price-cur { font-size: 11.5px; font-weight: 500; margin-right: 2px; }
+    .price-old { font-size: 11.5px; color: var(--muted); text-decoration: line-through; margin-right: 6px; }
+
+    .cart-circle {
+      width: 32px;
+      height: 32px;
+      background: var(--blush);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--primary);
+      font-size: 13.5px;
+      transition: all .2s;
+    }
+    .cart-circle:hover { background: var(--primary); color: var(--white); }
+    .cart-circle:disabled { opacity: .35; cursor: not-allowed; }
+
+    /* ─── PROMO BANNERS ─────────────────────────────────────── */
+    .promo-wrap {
+      padding: 0 40px 68px;
+    }
+
+    .promo-grid {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .promo-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 240px;
+      cursor: pointer;
+    }
+
+    .promo-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform .5s;
+    }
+    .promo-card:hover .promo-bg { transform: scale(1.04); }
+
+    .pb-1 { background: linear-gradient(135deg,#2C1A3A,#4A2C5C); }
+    .pb-2 { background: linear-gradient(135deg,#3A1A1A,#5C2C2C); }
+
+    .promo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,rgba(0,0,0,.5) 0%,transparent 55%);
+    }
+
+    .promo-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 28px;
+      text-align: right;
+    }
+
+    .promo-eyebrow {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .promo-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      color: var(--primary);
+      padding: 9px 20px;
+      border-radius: 24px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-white:hover { background: var(--gold); color: var(--white); }
+
+    /* ─── INSPIRATION GRID ──────────────────────────────────── */
+    .insp-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      grid-template-rows: 230px 230px;
+      gap: 14px;
+    }
+
+    .insp-cell {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .insp-cell.tall { grid-row: span 2; }
+
+    .insp-fill {
+      position: absolute;
+      inset: 0;
+      transition: transform .5s;
+    }
+    .insp-cell:hover .insp-fill { transform: scale(1.06); }
+
+    .if-1 { background: linear-gradient(160deg,#D8C8C0,#C0A8A0); }
+    .if-2 { background: linear-gradient(160deg,#C0D4B8,#A0C098); }
+    .if-3 { background: linear-gradient(160deg,#222222,#444444); }
+    .if-4 { background: linear-gradient(160deg,#C8C0D4,#A8A0C4); }
+    .if-5 { background: linear-gradient(160deg,#D4D0B8,#C0BC98); }
+
+    .insp-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg,rgba(0,0,0,.55) 0%,transparent 50%);
+    }
+
+    .insp-tag {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(255,255,255,.94);
+      padding: 5px 13px;
+      border-radius: 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ─── PAYMENT / TRUST SECTION ───────────────────────────── */
+    .trust-section {
+      background: var(--bg-alt);
+      padding: 56px 40px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .trust-text h3 { font-size: 24px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
+    .trust-text p  { font-size: 13.5px; color: var(--muted); line-height: 1.85; margin-bottom: 22px; }
+
+    .pay-icons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .pay-chip {
+      height: 34px;
+      min-width: 62px;
+      padding: 0 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      gap: 5px;
+      transition: all .2s;
+    }
+    .pay-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    .trust-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .trust-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 15px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .trust-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--blush);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .trust-card strong { display: block; font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
+    .trust-card small  { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
+    /* ─── NEWSLETTER ─────────────────────────────────────────── */
+    .newsletter {
+      background: var(--primary);
+      padding: 62px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .newsletter::before,
+    .newsletter::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+    }
+    .newsletter::before { width: 340px; height: 340px; top: -100px; left: -80px; }
+    .newsletter::after  { width: 220px; height: 220px; bottom: -70px; right: -70px; }
+
+    .nl-inner {
+      max-width: 580px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nl-eyebrow { font-size: 11px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+    .nl-inner h3 { font-size: 26px; font-weight: 800; color: var(--white); margin-bottom: 9px; }
+    .nl-inner p  { font-size: 13.5px; color: rgba(255,255,255,.68); margin-bottom: 26px; }
+
+    .nl-form {
+      display: flex;
+      border-radius: 50px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,.28);
+    }
+
+    .nl-form input {
+      flex: 1;
+      border: none;
+      background: rgba(255,255,255,.1);
+      padding: 13px 20px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13.5px;
+      color: var(--white);
+      outline: none;
+      direction: rtl;
+    }
+    .nl-form input::placeholder { color: rgba(255,255,255,.48); }
+
+    .nl-form button {
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      padding: 13px 26px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+    .nl-form button:hover { background: #b88a65; }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.68);
+      padding: 58px 40px 0;
+    }
+
+    .foot-inner { max-width: 1380px; margin: 0 auto; }
+
+    .foot-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .foot-brand .logo-ar { color: var(--white); }
+
+    .foot-desc {
+      font-size: 12.5px;
+      line-height: 1.9;
+      color: rgba(255,255,255,.48);
+      margin: 13px 0 18px;
+    }
+
+    .social-row { display: flex; gap: 8px; }
+
+    .soc-btn {
+      width: 34px;
+      height: 34px;
+      background: rgba(255,255,255,.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.55);
+      font-size: 13px;
+      transition: all .2s;
+    }
+    .soc-btn:hover { background: var(--primary); color: var(--white); }
+
+    .foot-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+      letter-spacing: .4px;
+    }
+
+    .foot-links { display: flex; flex-direction: column; gap: 9px; }
+    .foot-links a {
+      font-size: 12.5px;
+      color: rgba(255,255,255,.48);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color .2s;
+    }
+    .foot-links a:hover { color: var(--gold); }
+    .foot-links a i { font-size: 9px; }
+
+    .foot-contact-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,.48);
+      margin-bottom: 11px;
+    }
+    .foot-contact-row i { color: var(--gold); width: 14px; }
+
+    .app-btns { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+
+    .app-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      background: rgba(255,255,255,.07);
+      border-radius: 8px;
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+      transition: all .2s;
+    }
+    .app-btn:hover { background: rgba(125,43,58,.55); color: var(--white); }
+    .app-btn i { font-size: 15px; }
+
+    .foot-bottom {
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: rgba(255,255,255,.3);
+    }
+
+    .foot-bottom-links { display: flex; gap: 18px; }
+    .foot-bottom-links a { color: rgba(255,255,255,.3); transition: color .2s; }
+    .foot-bottom-links a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     ANNOUNCEMENT BAR
+════════════════════════════════════════════════════════════ -->
+<div class="announce-bar">
+  <div class="announce-track">
+    <span>شحن مجاني على الطلبات فوق 300 ريال</span>
+    <span>تخفيضات الموسم — حتى 40% على مجموعات مختارة</span>
+    <span>مجموعة جديدة من العبايات الفاخرة متاحة الآن</span>
+    <span>دفع آمن بجميع طرق الدفع المعتمدة</span>
+    <span>استرجاع سهل ومجاني خلال 7 أيام</span>
+    <!-- repeated for seamless loop -->
+    <span>شحن مجاني على الطلبات فوق 300 ريال</span>
+    <span>تخفيضات الموسم — حتى 40% على مجموعات مختارة</span>
+    <span>مجموعة جديدة من العبايات الفاخرة متاحة الآن</span>
+    <span>دفع آمن بجميع طرق الدفع المعتمدة</span>
+    <span>استرجاع سهل ومجاني خلال 7 أيام</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TOP BAR
+════════════════════════════════════════════════════════════ -->
+<div class="top-bar">
+  <div class="top-links">
+    <a href="#">سياسة الاستبدال والاسترجاع</a>
+    <a href="#">دليل المقاسات</a>
+    <a href="#">سياسة الخصوصية</a>
+  </div>
+  <div class="top-contact">
+    <button class="lang-btn"><i class="fas fa-globe"></i> العربية</button>
+    <a href="tel:0581850945"><i class="fas fa-phone"></i> 0581850945</a>
+    <a href="mailto:ashoqa2023@gmail.com"><i class="fas fa-envelope"></i> ashoqa2023@gmail.com</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="nav">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <a href="#" class="logo">
+      <span class="logo-ar">عشوقه</span>
+      <span class="logo-en">Ashouqa</span>
+    </a>
+
+    <!-- Links -->
+    <ul class="nav-links">
+      <li class="sale"><a href="#">تخفيضات 🔥</a></li>
+      <li><a href="#">عبايات ملونة</a></li>
+      <li><a href="#">عبايات سوداء</a></li>
+      <li><a href="#">عبايات شك</a></li>
+      <li><a href="#">عبايات رسمية</a></li>
+      <li><a href="#">عبايات بشت</a></li>
+      <li><a href="#">عباية وبنطلون</a></li>
+      <li><a href="#">دبل فيس</a></li>
+      <li><a href="#">طرح</a></li>
+      <li><a href="#">المزيد ▾</a></li>
+    </ul>
+
+    <!-- Search + icons -->
+    <div class="nav-actions">
+      <form class="search-wrap" onsubmit="return false">
+        <button type="submit"><i class="fas fa-search"></i></button>
+        <input type="text" placeholder="ابحثي عن عباية..." />
+      </form>
+      <button class="icon-btn"><i class="far fa-heart"></i></button>
+      <button class="icon-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge">3</span>
+      </button>
+      <button class="icon-btn"><i class="far fa-user"></i></button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO SLIDER
+════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-slides" id="heroSlides">
+
+    <!-- Slide 1 -->
+    <div class="hero-slide slide-1">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-tag"><i class="fas fa-star"></i> مجموعة 2025 الجديدة</div>
+        <h1 class="hero-title">
+          تميّزي في كل خطوة
+          <span class="accent">مع عبايات عشوقه</span>
+        </h1>
+        <p class="hero-sub">تصاميم حصرية بأقمشة فاخرة وخياطة دقيقة تُبرز أناقتكِ في كل مناسبة</p>
+        <div class="hero-btns">
+          <a href="#" class="btn-primary">تسوقي الآن <i class="fas fa-arrow-left"></i></a>
+          <a href="#" class="btn-ghost">استعرضي المجموعة</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide slide-2">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-tag" style="background:rgba(201,160,123,.9);"><i class="fas fa-gem"></i> عبايات دبل فيس</div>
+        <h1 class="hero-title">
+          تألقي في كل خطوة
+          <span class="accent">بعبايات الدبل فيس</span>
+        </h1>
+        <p class="hero-sub">الأناقة والتميز في قطعة واحدة — ارتديها بطريقتين لكل مناسبة</p>
+        <div class="hero-btns">
+          <a href="#" class="btn-primary">اكتشفي الآن <i class="fas fa-arrow-left"></i></a>
+          <a href="#" class="btn-ghost">عرض الكل</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide slide-3">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-tag" style="background:rgba(201,160,123,.9);"><i class="fas fa-moon"></i> العبايات السوداء</div>
+        <h1 class="hero-title">
+          الأسود لا يُضاهى
+          <span class="accent">عبايات سوداء فاخرة</span>
+        </h1>
+        <p class="hero-sub">قطع فاخرة تجمع بين الكلاسيكية والعصرية — الأسود يليق بكِ دائماً</p>
+        <div class="hero-btns">
+          <a href="#" class="btn-primary">تصفحي الآن <i class="fas fa-arrow-left"></i></a>
+          <a href="#" class="btn-ghost">عرض الكل</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Arrows -->
+  <button class="hero-arrow prev" onclick="slide(1)"><i class="fas fa-chevron-right"></i></button>
+  <button class="hero-arrow next" onclick="slide(-1)"><i class="fas fa-chevron-left"></i></button>
+
+  <!-- Dots -->
+  <div class="hero-dots" id="heroDots">
+    <button class="hero-dot on"  onclick="goSlide(0)"></button>
+    <button class="hero-dot"     onclick="goSlide(1)"></button>
+    <button class="hero-dot"     onclick="goSlide(2)"></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURES STRIP
+════════════════════════════════════════════════════════════ -->
+<div class="feat-strip">
+  <div class="feat-strip-inner">
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fas fa-shipping-fast"></i></div>
+      <div class="feat-text">
+        <strong>شحن سريع وآمن</strong>
+        <small>توصيل لجميع مناطق المملكة</small>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fas fa-undo-alt"></i></div>
+      <div class="feat-text">
+        <strong>استرجاع خلال 7 أيام</strong>
+        <small>سياسة استرجاع سهلة ومرنة</small>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
+      <div class="feat-text">
+        <strong>دفع آمن 100%</strong>
+        <small>جميع طرق الدفع المعتمدة</small>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fas fa-headset"></i></div>
+      <div class="feat-text">
+        <strong>دعم عملاء متميز</strong>
+        <small>متاحون على مدار الساعة</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CATEGORIES
+════════════════════════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg);">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-title-group">
+        <p class="eyebrow">تصفحي بالفئة</p>
+        <h2 class="sec-title">أقسام <span>المتجر</span></h2>
+        <p class="sec-sub">اختاري تصنيفك المفضل واستعرضي أحدث التصاميم</p>
+      </div>
+      <a href="#" class="link-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <div class="cat-grid">
+
+      <div class="cat-card">
+        <div class="cat-bg cb-1"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <div><div class="cat-name">عبايات رسمية</div><div class="cat-count">45+ منتج</div></div>
+          <div class="cat-go"><i class="fas fa-arrow-left"></i></div>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-bg cb-2"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <div><div class="cat-name">عبايات ملونة</div><div class="cat-count">62+ منتج</div></div>
+          <div class="cat-go"><i class="fas fa-arrow-left"></i></div>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-bg cb-3"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <div><div class="cat-name">عبايات سوداء</div><div class="cat-count">38+ منتج</div></div>
+          <div class="cat-go"><i class="fas fa-arrow-left"></i></div>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-bg cb-4"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <div><div class="cat-name">طرح</div><div class="cat-count">28+ منتج</div></div>
+          <div class="cat-go"><i class="fas fa-arrow-left"></i></div>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-bg cb-5"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <div><div class="cat-name">عبايات بشت</div><div class="cat-count">19+ منتج</div></div>
+          <div class="cat-go"><i class="fas fa-arrow-left"></i></div>
+        </div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-bg cb-6"></div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <div><div class="cat-name">عبايات شك</div><div class="cat-count">33+ منتج</div></div>
+          <div class="cat-go"><i class="fas fa-arrow-left"></i></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     LATEST PRODUCTS
+════════════════════════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-title-group">
+        <p class="eyebrow">وصل حديثاً</p>
+        <h2 class="sec-title">أحدث <span>المنتجات</span></h2>
+        <p class="sec-sub">اكتشفي أحدث تصاميمنا الحصرية</p>
+      </div>
+      <a href="#" class="link-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <div class="prod-grid">
+
+      <!-- Card 1 -->
+      <div class="prod-card">
+        <div class="prod-img-wrap pi-1">
+          <div class="prod-img-fill">👗</div>
+          <div class="prod-badges"><span class="tag-new">جديد</span></div>
+          <div class="prod-side-btns">
+            <button class="side-btn"><i class="far fa-heart"></i></button>
+            <button class="side-btn"><i class="far fa-eye"></i></button>
+          </div>
+          <button class="quick-add"><i class="fas fa-shopping-bag"></i> أضيفي للسلة</button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">عباية حرير لوسين (زيتي)</div>
+          <div class="prod-stars">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <span class="rev-count">(24)</span>
+          </div>
+          <div class="prod-price-row">
+            <div><span class="price-now">350</span><span class="price-cur">ر.س</span></div>
+            <button class="cart-circle"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="prod-card">
+        <div class="prod-img-wrap pi-2">
+          <div class="prod-img-fill">👗</div>
+          <div class="prod-badges"><span class="tag-new">جديد</span></div>
+          <div class="prod-side-btns">
+            <button class="side-btn"><i class="far fa-heart"></i></button>
+            <button class="side-btn"><i class="far fa-eye"></i></button>
+          </div>
+          <button class="quick-add"><i class="fas fa-shopping-bag"></i> أضيفي للسلة</button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">عباية حرير أورا (بيج)</div>
+          <div class="prod-stars">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <span class="rev-count">(18)</span>
+          </div>
+          <div class="prod-price-row">
+            <div><span class="price-now">350</span><span class="price-cur">ر.س</span></div>
+            <button class="cart-circle"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 – discounted -->
+      <div class="prod-card">
+        <div class="prod-img-wrap pi-3">
+          <div class="prod-img-fill" style="color:#fff;opacity:.18;">👗</div>
+          <div class="prod-badges"><span class="tag-sale">-15%</span></div>
+          <div class="prod-side-btns">
+            <button class="side-btn"><i class="far fa-heart"></i></button>
+            <button class="side-btn"><i class="far fa-eye"></i></button>
+          </div>
+          <button class="quick-add"><i class="fas fa-shopping-bag"></i> أضيفي للسلة</button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">عباية حرير كاندي (جملي وبنفسجي)</div>
+          <div class="prod-stars">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+            <span class="rev-count">(31)</span>
+          </div>
+          <div class="prod-price-row">
+            <div>
+              <span class="price-now">297</span><span class="price-cur">ر.س</span>
+              <span class="price-old">350</span>
+            </div>
+            <button class="cart-circle"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="prod-card">
+        <div class="prod-img-wrap pi-4">
+          <div class="prod-img-fill">👗</div>
+          <div class="prod-badges"></div>
+          <div class="prod-side-btns">
+            <button class="side-btn"><i class="far fa-heart"></i></button>
+            <button class="side-btn"><i class="far fa-eye"></i></button>
+          </div>
+          <button class="quick-add"><i class="fas fa-shopping-bag"></i> أضيفي للسلة</button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">عباية حرير لوسين (عودي)</div>
+          <div class="prod-stars">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <span class="rev-count">(42)</span>
+          </div>
+          <div class="prod-price-row">
+            <div><span class="price-now">350</span><span class="price-cur">ر.س</span></div>
+            <button class="cart-circle"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PROMO BANNERS
+════════════════════════════════════════════════════════════ -->
+<div class="promo-wrap">
+  <div class="promo-grid">
+
+    <div class="promo-card">
+      <div class="promo-bg pb-1"></div>
+      <div class="promo-overlay"></div>
+      <div class="promo-content">
+        <p class="promo-eyebrow">عرض محدود</p>
+        <h3 class="promo-title">تخفيضات الموسم<br>حتى 40% على العبايات</h3>
+        <a href="#" class="btn-white">تسوقي الآن <i class="fas fa-arrow-left"></i></a>
+      </div>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-bg pb-2"></div>
+      <div class="promo-overlay"></div>
+      <div class="promo-content">
+        <p class="promo-eyebrow">مجموعة جديدة</p>
+        <h3 class="promo-title">عبايات دبل فيس<br>الأناقة بطريقتين</h3>
+        <a href="#" class="btn-white">اكتشفي <i class="fas fa-arrow-left"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     BEST SELLERS
+════════════════════════════════════════════════════════════ -->
+<section class="section" style="padding-top:0;">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-title-group">
+        <p class="eyebrow">الأكثر طلباً</p>
+        <h2 class="sec-title">الأكثر <span>مبيعاً</span></h2>
+        <p class="sec-sub">اختيار عشرات العملاء — الأفضل بين الأفضل</p>
+      </div>
+      <a href="#" class="link-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <div class="prod-grid">
+
+      <div class="prod-card">
+        <div class="prod-img-wrap pi-5">
+          <div class="prod-img-fill">👗</div>
+          <div class="prod-badges"><span class="tag-sale">الأكثر مبيعاً</span></div>
+          <div class="prod-side-btns">
+            <button class="side-btn"><i class="far fa-heart"></i></button>
+            <button class="side-btn"><i class="far fa-eye"></i></button>
+          </div>
+          <button class="quick-add"><i class="fas fa-shopping-bag"></i> أضيفي للسلة</button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">عباية رهيد (حرير) — بيج</div>
+          <div class="prod-stars">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+            <span class="rev-count">(87)</span>
+          </div>
+          <div class="prod-price-row">
+            <div><span class="price-now">350</span><span class="price-cur">ر.س</span></div>
+            <button class="cart-circle"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Out of stock -->
+      <div class="prod-card">
+        <div class="prod-img-wrap pi-6">
+          <div class="prod-img-fill">👗</div>
+          <div class="prod-badges"><span class="tag-out">نفدت الكمية</span></div>
+          <div class="prod-side-btns">
+            <button class="side-btn"><i class="far fa-heart"></i></button>
+            <button class="side-btn"><i class="far fa-eye"></i></button>
+          </div>
+          <button class="quick-add"><i class="fas fa-bell"></i> أبلغيني عند التوفر</button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">عباية جوليا (حرير) — روز</div>
+          <div class="prod-stars">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <span class="rev-count">(63)</span>
+          </div>
+          <div class="prod-price-row">
+            <div><span class="price-now">350</span><span class="price-cur">ر.س</span></div>
+            <button class="cart-circle" disabled><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap pi-7">
+          <div class="prod-img-fill">👗</div>
+          <div class="prod-badges"></div>
+          <div class="prod-side-btns">
+            <button class="side-btn"><i class="far fa-heart"></i></button>
+            <button class="side-btn"><i class="far fa-eye"></i></button>
+          </div>
+          <button class="quick-add"><i class="fas fa-shopping-bag"></i> أضيفي للسلة</button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">عباية رهيد غبار الورد (حرير)</div>
+          <div class="prod-stars">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <span class="rev-count">(55)</span>
+          </div>
+          <div class="prod-price-row">
+            <div><span class="price-now">350</span><span class="price-cur">ر.س</span></div>
+            <button class="cart-circle"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap pi-8">
+          <div class="prod-img-fill">👗</div>
+          <div class="prod-badges"></div>
+          <div class="prod-side-btns">
+            <button class="side-btn"><i class="far fa-heart"></i></button>
+            <button class="side-btn"><i class="far fa-eye"></i></button>
+          </div>
+          <button class="quick-add"><i class="fas fa-shopping-bag"></i> أضيفي للسلة</button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">عباية حرير بتفصيل بيج</div>
+          <div class="prod-stars">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+            <span class="rev-count">(48)</span>
+          </div>
+          <div class="prod-price-row">
+            <div><span class="price-now">350</span><span class="price-cur">ر.س</span></div>
+            <button class="cart-circle"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     INSPIRATION / LIFESTYLE GRID
+════════════════════════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg-alt); padding-top:0;">
+  <div class="sec-inner">
+    <div class="sec-head" style="margin-bottom:28px;">
+      <div class="sec-title-group">
+        <p class="eyebrow">إلهامنا</p>
+        <h2 class="sec-title">كل ما <span>تحتاجينه وأكثر</span></h2>
+      </div>
+      <a href="#" class="link-all">تصفحي الكل <i class="fas fa-arrow-left"></i></a>
+    </div>
+
+    <div class="insp-grid">
+      <div class="insp-cell tall"><div class="insp-fill if-1"></div><div class="insp-shade"></div><div class="insp-tag"><i class="fas fa-fire"></i> أحدث التصاميم</div></div>
+      <div class="insp-cell"><div class="insp-fill if-2"></div><div class="insp-shade"></div><div class="insp-tag"><i class="fas fa-leaf"></i> عبايات ملونة</div></div>
+      <div class="insp-cell"><div class="insp-fill if-3"></div><div class="insp-shade"></div><div class="insp-tag"><i class="fas fa-moon"></i> عبايات سوداء</div></div>
+      <div class="insp-cell"><div class="insp-fill if-4"></div><div class="insp-shade"></div><div class="insp-tag"><i class="fas fa-crown"></i> عبايات رسمية</div></div>
+      <div class="insp-cell"><div class="insp-fill if-5"></div><div class="insp-shade"></div><div class="insp-tag"><i class="fas fa-gem"></i> دبل فيس</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TRUST / PAYMENT SECTION
+════════════════════════════════════════════════════════════ -->
+<div class="trust-section">
+  <div class="trust-inner">
+
+    <div class="trust-text">
+      <h3>ادفعي بأمان وسهولة 💳</h3>
+      <p>نوفر لك جميع طرق الدفع الآمنة والموثوقة للتسوق بكل راحة وثقة — من بطاقات الائتمان إلى الدفع بالتقسيط.</p>
+      <div class="pay-icons">
+        <div class="pay-chip"><i class="fab fa-apple" style="font-size:16px;"></i> Pay</div>
+        <div class="pay-chip">Mada</div>
+        <div class="pay-chip">STC Pay</div>
+        <div class="pay-chip"><i class="fab fa-cc-visa" style="font-size:16px;"></i></div>
+        <div class="pay-chip">Tabby</div>
+        <div class="pay-chip">Tamara</div>
+        <div class="pay-chip"><i class="fas fa-university"></i></div>
+      </div>
+    </div>
+
+    <div class="trust-cards">
+      <div class="trust-card">
+        <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+        <div>
+          <strong>دفع آمن 100%</strong>
+          <small>بروتوكول SSL لحماية بياناتك</small>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="fas fa-shipping-fast"></i></div>
+        <div>
+          <strong>شحن سريع</strong>
+          <small>توصيل خلال 2–4 أيام عمل</small>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="fas fa-medal"></i></div>
+        <div>
+          <strong>جودة مضمونة</strong>
+          <small>أقمشة عالية الجودة وخياطة دقيقة</small>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="fas fa-undo"></i></div>
+        <div>
+          <strong>استرجاع مجاني</strong>
+          <small>ضمان الاسترجاع خلال 7 أيام</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     NEWSLETTER
+════════════════════════════════════════════════════════════ -->
+<section class="newsletter">
+  <div class="nl-inner">
+    <p class="nl-eyebrow">اشتركي الآن</p>
+    <h3>كوني أول من يعرف 🌸</h3>
+    <p>اشتركي في نشرتنا البريدية لتصلك أحدث التصاميم والعروض الحصرية مباشرة إلى بريدك</p>
+    <form class="nl-form" onsubmit="return false">
+      <input type="email" placeholder="أدخلي بريدك الإلكتروني..." />
+      <button type="submit">اشتركي الآن</button>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+
+      <!-- Brand -->
+      <div class="foot-brand">
+        <a href="#" class="logo">
+          <span class="logo-ar">عشوقه</span>
+          <span class="logo-en">Ashouqa</span>
+        </a>
+        <p class="foot-desc">
+          متجر عشوقه للعبايات الفاخرة — نقدم لكِ أرقى التصاميم بأجود الأقمشة لتكوني دائماً في أبهى حللها.
+        </p>
+        <div class="social-row">
+          <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-snapchat"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="foot-col">
+        <h4>التصنيفات</h4>
+        <ul class="foot-links">
+          <li><a href="#"><i class="fas fa-chevron-left"></i> عبايات ملونة</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> عبايات سوداء</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> عبايات رسمية</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> عبايات بشت</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> عباية دبل فيس</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> طرح</a></li>
+        </ul>
+      </div>
+
+      <!-- Help -->
+      <div class="foot-col">
+        <h4>روابط مفيدة</h4>
+        <ul class="foot-links">
+          <li><a href="#"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> دليل المقاسات</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة الاستبدال</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة الخصوصية</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> الأسئلة الشائعة</a></li>
+          <li><a href="#"><i class="fas fa-chevron-left"></i> تتبع الطلب</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact + App -->
+      <div class="foot-col">
+        <h4>تواصلي معنا</h4>
+        <div class="foot-contact-row"><i class="fas fa-phone"></i> 0581850945</div>
+        <div class="foot-contact-row"><i class="fas fa-envelope"></i> ashoqa2023@gmail.com</div>
+        <div class="foot-contact-row"><i class="fab fa-whatsapp"></i> تواصلي عبر واتساب</div>
+        <div class="foot-contact-row"><i class="fas fa-clock"></i> السبت – الخميس: 9ص – 9م</div>
+
+        <h4 style="margin-top:18px;">حمّلي التطبيق</h4>
+        <div class="app-btns">
+          <a href="#" class="app-btn"><i class="fab fa-apple"></i> App Store</a>
+          <a href="#" class="app-btn"><i class="fab fa-google-play"></i> Google Play</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2025 عشوقه — جميع الحقوق محفوظة.</span>
+      <div class="foot-bottom-links">
+        <a href="#">الشروط والأحكام</a>
+        <a href="#">سياسة الخصوصية</a>
+        <a href="#">خريطة الموقع</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════════ -->
+<script>
+  // ── Sticky navbar shadow ──────────────────────────────────
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', scrollY > 50);
+  });
+
+  // ── Hero slider ───────────────────────────────────────────
+  let current = 0;
+  const total = 3;
+
+  function slide(dir) {
+    current = (current + dir + total) % total;
+    render();
+  }
+
+  function goSlide(i) {
+    current = i;
+    render();
+  }
+
+  function render() {
+    document.getElementById('heroSlides').style.transform = `translateX(${current * 100}%)`;
+    document.querySelectorAll('.hero-dot').forEach((d, i) => {
+      d.classList.toggle('on', i === current);
+    });
+  }
+
+  setInterval(() => slide(-1), 5500);
+</script>
+</body>
+</html>
